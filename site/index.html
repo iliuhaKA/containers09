@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To Do List</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/task.css" />
+  <link rel="icon" href="list-ico.png" type="image/png">
+</head>
+<body>
+  <div class="container">
+    <h1><img src="./list-ico.png" width="45px" height="45px"> Мой список задач</h1>
+    <div class="input-container">
+      <input type="text" id="task-input" placeholder="Добавьте задачу..." />
+      <button id="add-task">Добавить</button>
+    </div>
+    <div class="filter-container">
+      <button class="filter selected-filter" data-filter="all">Все</button>
+      <button class="filter" data-filter="active">Активные</button>
+      <button class="filter" data-filter="completed">Выполненные</button>
+      <button class="filter" data-filter="important">Важные</button>
+    </div>
+    <ul id="task-list">
+      
+    </ul>
+  </div>
+
+
+  <template id="todo-template">
+    <li class="todo-item">
+
+      <!-- Левая часть: чекбокс и текст -->
+      <div class="left">
+        <input type="checkbox" class="todo-check">
+        <span class="todo-text">Текст задачи</span>
+      </div>
+
+      <!-- Правая часть: кнопки управления -->
+      <div class="right">
+        <button class="btn-priority">★</button>
+
+        <!-- Запланировать (дата) -->
+        <input type="date" class="btn-date">
+        <button class="btn-schedule">📅</button>
+
+        <!-- Описание (открытие поля) -->
+        <button class="btn-description-toggle">📝</button>
+
+        <!-- 🗑 Кнопка удалить -->
+        <button class="btn-delete" aria-label="Удалить задачу">❌</button>
+      </div>
+    </li>
+
+    <!-- Пример скрытого блока описания (можно вставлять под li) -->
+    <div class="todo-description hidden">
+      Описание задачи...
+    </div>
+  </template>
+
+  <script src="script.js" type="module"></script>
+</body>
+</html>
